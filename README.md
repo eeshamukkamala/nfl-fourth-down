@@ -4,6 +4,8 @@
 
 How often do the Philadelphia Eagles go for it on 4th down, and how does that compare with the rest of the NFL once you account for the situations they faced? Built with dbt, DuckDB and SQL on nflverse play-by-play data (regular seasons 2020-2025).
 
+TL;DR: The Eagles went for it on 4th down more often than a typical team in the same situations in all six seasons, by roughly 9 to 12 attempts in three of them. They also converted more than expected, ranking top 5 in conversions above expected in 2022-2024, but over six seasons the total (+9.3, z=1.5) is suggestive, not conclusive, so luck can't be ruled out. 
+
 ## Question
 
 - **Part 1:** How often do the Eagles go for it on 4th down, compared with the league and with what a typical team would do in the same situations?
@@ -54,7 +56,7 @@ The Eagles were below average in 2020 and 2021 (22nd and 30th in conversions abo
 
 With only 20 to 35 attempts per season, I measured how far luck alone could move each number. The standard error is the typical swing you'd expect if the Eagles were an average team in the same situations, and the z-score is how many standard errors the Eagles are above or below that. No single season is more than 2 standard errors from average (z-scores of -0.28, -1.01, +1.58, +1.74, +1.35 and +0.30 for 2020 to 2025). Across all six seasons the Eagles are +9.3 conversions above expected with a standard error of 6.1 (z = 1.5). This could suggest an edge, but luck cannot be ruled out.
 
-I first built the benchmark with all teams' plays pooled, then rebuilt it so the team being analyzed is not included in the league benchmark. The results moved by at most 0.1 conversions per season, so the finding does not depend on that choice.
+I first built the benchmark with all teams' plays pooled, then rebuilt it so the team being analyzed is not included. The Eagles' results moved by at most 0.1 conversions per season, so the finding does not depend on that choice. 
 
 ## How it is built
 
@@ -87,7 +89,7 @@ I first built the benchmark with all teams' plays pooled, then rebuilt it so the
 
 ## Limits
 
-- Part 1's benchmark pools all six seasons and includes the team's own plays, so it is only an approximation of "a typical team." Part 2's benchmark removes the team being measured.
+- Part 1's benchmark pools all six seasons and includes the team's own plays. I left it that way because Part 1 asks how often the Eagles go for it and including them pulls the benchmark slightly towards the Eagles, so the gap Part 1 shows is a little conservative. Part 2 leaves the team out, because conversion results are more sensitive to a team's own plays. 
 - Situations are grouped only by distance and field zone, so a tush push is treated like any other 4th-and-1. Time left in the game, weather, kicker range and the opponent are not considered. The field zone cutoffs are approximate.
 - Some situations have few plays, so their rates are noisy.
 - This describes what teams did. It does not say why, or whether going for it was the better choice.
